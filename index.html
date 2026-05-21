@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Propuesta Jerusalema Restaurante · Fabrício Tanaia</title>
+  <meta name="description" content="Propuesta exclusiva para Jerusalema Restaurante: sitio web premium que convierte en autoridad gastronómica de Barranquilla." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fbf9f5;
+      --paper: #ffffff;
+      --ink-900: #1a1410;
+      --ink-700: #3d2f24;
+      --ink-500: #6b5848;
+      --ink-300: #b09a85;
+      --gold-500: #b08a4f;
+      --gold-700: #876936;
+      --gold-100: #f3e8d2;
+      --accent: #c4521e;
+      --rule: #e8dcc6;
+      --shadow: 0 24px 64px rgba(60, 40, 20, 0.08);
+      --radius: 14px;
+      --radius-lg: 22px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; }
+    em { font-style: italic; color: var(--gold-700); }
+    strong { font-weight: 700; color: var(--ink-900); }
+
+    .doc { max-width: 820px; margin: 0 auto; padding: 4rem 1.75rem; }
+
+    /* ---------- COVER ---------- */
+    .cover {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 3.5rem 3rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      border-top: 4px solid var(--gold-500);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle at center, rgba(176, 138, 79, 0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .cover__kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .cover__kicker::before {
+      content: "";
+      width: 28px; height: 1px; background: var(--gold-500);
+    }
+    .cover h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+    }
+    .cover h1 em { color: var(--accent); }
+    .cover__sub {
+      font-size: 1.05rem;
+      color: var(--ink-500);
+      margin-bottom: 2.2rem;
+      max-width: 56ch;
+    }
+    .cover__meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+    }
+    .cover__meta-item .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-300);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+    .cover__meta-item .value {
+      font-family: "Fraunces", serif;
+      font-size: 1rem;
+      color: var(--ink-900);
+      font-weight: 500;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section {
+      background: var(--paper);
+      border-radius: var(--radius-lg);
+      padding: 2.75rem 3rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 12px 32px rgba(60, 40, 20, 0.04);
+    }
+    .section__kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      margin-bottom: 0.75rem;
+    }
+    .section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 1.25rem;
+    }
+    .section h2 em { color: var(--accent); }
+    .section h3 {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.6rem;
+      color: var(--ink-900);
+    }
+    .section p { margin-bottom: 1rem; color: var(--ink-700); }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* ---------- STORY GRID ---------- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .story-step {
+      background: linear-gradient(135deg, #fdfaf3, #faf3e2);
+      padding: 1.4rem 1.6rem;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--gold-500);
+    }
+    .story-step__num {
+      font-family: "Fraunces", serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-700);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+    .story-step__title {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ink-900);
+      margin-bottom: 0.4rem;
+    }
+    .story-step p {
+      font-size: 0.95rem;
+      margin: 0;
+      color: var(--ink-700);
+    }
+    .story-step--final {
+      background: linear-gradient(135deg, #fff5ed, #ffe8d4);
+      border-left-color: var(--accent);
+    }
+
+    /* ---------- OFFER LIST ---------- */
+    .offer-core {
+      background: linear-gradient(135deg, #1a1410, #2d2118);
+      color: #fdfaf3;
+      padding: 2rem 2.2rem;
+      border-radius: var(--radius);
+      margin: 1.5rem 0;
+    }
+    .offer-core__label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .offer-core h3 {
+      font-size: 1.5rem;
+      color: #fdfaf3;
+      margin: 0 0 1rem;
+    }
+    .offer-core ul { list-style: none; padding: 0; }
+    .offer-core li {
+      padding: 0.55rem 0 0.55rem 1.6rem;
+      position: relative;
+      font-size: 0.95rem;
+      color: #f3e8d2;
+      border-bottom: 1px solid rgba(176, 138, 79, 0.15);
+    }
+    .offer-core li:last-child { border-bottom: 0; }
+    .offer-core li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold-500);
+      font-weight: 700;
+    }
+    .offer-core strong, .offer-core li strong { color: #ffffff; font-weight: 700; }
+
+    /* ---------- BONUSES ---------- */
+    .bonuses { margin: 1.5rem 0; }
+    .bonus {
+      background: #fdfaf3;
+      padding: 1.5rem 1.75rem;
+      border-radius: var(--radius);
+      margin-bottom: 0.85rem;
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 1.1rem;
+      align-items: start;
+      border: 1px solid var(--rule);
+    }
+    .bonus__num {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
+      color: white;
+      border-radius: 50%;
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .bonus h4 {
+      font-family: "Fraunces", serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--ink-900);
+    }
+    .bonus p {
+      font-size: 0.93rem;
+      color: var(--ink-700);
+      margin: 0;
+      line-height: 1.55;
+    }
+    .bonus__value {
+      font-family: "Fraunces", serif;
+      font-size: 0.85rem;
+      color: var(--gold-700);
+      font-weight: 600;
+      text-align: right;
+      padding-top: 0.2rem;
+      white-space: nowrap;
+    }
+    .bonus__value s { color: var(--ink-300); font-weight: 400; }
+
+    .stack-summary {
+      background: linear-gradient(135deg, #fdfaf3, #f3e8d2);
+      padding: 1.5rem 1.75rem;
+      border-radius: var(--radius);
+      margin-top: 1.25rem;
+      text-align: center;
+    }
+    .stack-summary__total {
+      font-family: "Fraunces", serif;
+      font-size: 0.95rem;
+      color: var(--ink-700);
+      margin-bottom: 0.4rem;
+    }
+    .stack-summary__total s { color: var(--ink-300); }
+    .stack-summary__price {
+      font-family: "Fraunces", serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+    }
+
+    /* ---------- GUARANTEE ---------- */
+    .guarantee {
+      background: #fff5ed;
+      border: 1.5px solid #ffd9b8;
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin: 1.5rem 0;
+      position: relative;
+    }
+    .guarantee__seal {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--accent), #8a3210);
+      color: white;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .guarantee h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.5rem;
+    }
+
+    /* ---------- INVESTMENT ---------- */
+    .investment {
+      background: linear-gradient(135deg, #1a1410, #3d2f24);
+      color: #fdfaf3;
+      padding: 2.5rem 2.5rem;
+      border-radius: var(--radius-lg);
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .investment__kicker {
+      color: var(--gold-500);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .investment h2 {
+      color: #fdfaf3;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .investment h2 em { color: var(--gold-500); }
+    .investment__price {
+      font-family: "Fraunces", serif;
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: var(--gold-500);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 1.5rem 0;
+    }
+    .investment__terms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 480px;
+      margin: 1.5rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(176, 138, 79, 0.3);
+    }
+    .investment__term {
+      text-align: left;
+    }
+    .investment__term .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .investment__term .value {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      color: #f3e8d2;
+    }
+
+    /* ---------- TIMELINE ---------- */
+    .timeline {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .timeline-item:last-child { border-bottom: 0; }
+    .timeline-item__day {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      color: var(--gold-700);
+      font-size: 0.95rem;
+    }
+    .timeline-item__title {
+      font-family: "Fraunces", serif;
+      font-weight: 500;
+      color: var(--ink-900);
+      margin-bottom: 0.25rem;
+    }
+    .timeline-item__desc {
+      font-size: 0.92rem;
+      color: var(--ink-500);
+    }
+
+    /* ---------- CTA ---------- */
+    .cta {
+      background: linear-gradient(135deg, var(--accent), #8a3210);
+      color: white;
+      padding: 2.5rem 2.5rem;
+      border-radius: var(--radius-lg);
+      margin: 1.5rem 0 2rem;
+      text-align: center;
+    }
+    .cta h2 {
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .cta h2 em { color: #ffd9b8; }
+    .cta p {
+      color: #ffe8d4;
+      max-width: 52ch;
+      margin: 0 auto 1.5rem;
+    }
+    .cta__btn {
+      display: inline-block;
+      background: white;
+      color: var(--accent);
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--ink-300);
+      font-size: 0.85rem;
+    }
+    .footer__signature {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      color: var(--gold-700);
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ---------- PRINT ---------- */
+    @media print {
+      body { background: white; }
+      .doc { padding: 1rem; max-width: 100%; }
+      .section, .cover { box-shadow: none; break-inside: avoid; page-break-inside: avoid; margin-bottom: 1rem; }
+      .investment, .cta { break-inside: avoid; page-break-inside: avoid; }
+      .cta__btn { background: var(--accent); color: white; }
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 640px) {
+      .doc { padding: 1.5rem 0.75rem; }
+      .cover, .section { padding: 2rem 1.5rem; }
+      .investment { padding: 2rem 1.5rem; }
+      .investment h2 { font-size: 1.8rem; }
+      .investment__price { font-size: 2.5rem; }
+      .investment__terms { grid-template-columns: 1fr; gap: 1rem; }
+      .bonus { grid-template-columns: 44px 1fr; }
+      .bonus__value { grid-column: 2; text-align: left; padding-top: 0.5rem; }
+      .timeline-item { grid-template-columns: 70px 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+
+    <!-- COVER -->
+    <header class="cover">
+      <p class="cover__kicker">Propuesta exclusiva · Fabrício Tanaia</p>
+      <h1>
+        Para que <em>Jerusalema</em><br />
+        no sea apenas un restaurante.<br />
+        Para que sea <em>una referencia.</em>
+      </h1>
+      <p class="cover__sub">
+        Una propuesta diseñada para <strong>Nieves</strong> y todo el equipo de Jerusalema Restaurante —
+        un sitio web que convierte el potencial actual en autoridad gastronómica reconocida en Barranquilla y la Costa Caribe.
+      </p>
+      <div class="cover__meta">
+        <div class="cover__meta-item">
+          <span class="label">Para</span>
+          <span class="value">Nieves · Jerusalema</span>
+        </div>
+        <div class="cover__meta-item">
+          <span class="label">De</span>
+          <span class="value">Fabrício Tanaia</span>
+        </div>
+        <div class="cover__meta-item">
+          <span class="label">Fecha</span>
+          <span class="value">Mayo 2026</span>
+        </div>
+        <div class="cover__meta-item">
+          <span class="label">Validez</span>
+          <span class="value">7 días</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LO QUE VEO -->
+    <section class="section">
+      <p class="section__kicker">Lo que veo en Jerusalema</p>
+      <h2>Un concepto raro <em>en Barranquilla.</em></h2>
+
+      <p>
+        Nieves, ya he visto centenares de perfiles de restaurantes. La mayoría se parecen.
+        El de ustedes <strong>no se parece a nada</strong>.
+      </p>
+      <p>
+        Cocina <strong>gourmet del Pacífico fusión</strong> en pleno Caribe — eso ya es una historia.
+        Pero hay más: <strong>sabor, cultura y fe</strong> caminando juntos. Un restaurante cristiano que sirve cocina autoral
+        es un posicionamiento que <em>casi nadie tiene</em> en América Latina, y que vale oro cuando se comunica bien.
+      </p>
+      <p>
+        El feed de ustedes ya muestra eso. Las fotos son hermosas. La identidad está clara.
+        Hay 7.500 personas siguiendo. Eso ya es un activo real.
+      </p>
+      <p>
+        <strong>Lo que falta es traducir ese activo en algo que trabaje 24/7 a su favor</strong> —
+        que aparezca en Google cuando alguien tiene hambre, que convierta visitantes en reservas,
+        y que comunique el nivel de Jerusalema antes de que el cliente abra el menú.
+      </p>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="section">
+      <p class="section__kicker">La historia que están viviendo ahora</p>
+      <h2>Un negocio bueno, una comunicación <em>incompleta.</em></h2>
+
+      <div class="story-grid">
+        <div class="story-step">
+          <span class="story-step__num">01 · Donde están hoy</span>
+          <p class="story-step__title">El Instagram trabaja, pero solo trabaja Instagram.</p>
+          <p>Cada plato sube al feed, recibe likes, llega a los seguidores actuales. Pero el algoritmo decide quién ve y quién no. Cliente nuevo no llega solo porque ustedes existen — solo si Instagram muestra.</p>
+        </div>
+
+        <div class="story-step">
+          <span class="story-step__num">02 · Lo que se pierde sin sitio</span>
+          <p class="story-step__title">El cliente con hambre busca en Google — no en Instagram.</p>
+          <p>Cuando alguien en Barranquilla escribe "restaurante gourmet cerca de mí" o "cocina del Pacífico Barranquilla", aparecen los competidores. Jerusalema no aparece. Cada búsqueda perdida es una mesa perdida.</p>
+        </div>
+
+        <div class="story-step">
+          <span class="story-step__num">03 · Lo que duele por dentro</span>
+          <p class="story-step__title">Un concepto único merece un escenario digno.</p>
+          <p>Un restaurante con la propuesta de ustedes — gourmet, fusión, cristiano — necesita una página que <em>lo represente</em>. Algo que el cliente premium pueda enseñar al amigo y decir "mira el lugar al que voy a llevarte".</p>
+        </div>
+
+        <div class="story-step story-step--final">
+          <span class="story-step__num">04 · Donde pueden estar en 15 días</span>
+          <p class="story-step__title">Un sitio que cobra autoridad antes de la primera mesa.</p>
+          <p>Cliente busca en Google → encuentra a Jerusalema → ve fotos cinematográficas, menú interactivo, historia de la marca, botón de reserva → llega al restaurante <strong>ya convencido del valor</strong>. Reserva sin pedir descuento. Vuelve. Recomienda.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LA PROPUESTA -->
+    <section class="section">
+      <p class="section__kicker">La propuesta · El núcleo</p>
+      <h2>Sitio Web Premium <em>hecho a medida.</em></h2>
+
+      <p>
+        No es un sitio "como cualquier otro". No es plantilla. No es genérico.
+        Es un <strong>activo digital construido específicamente para Jerusalema</strong> —
+        diseñado para reflejar el nivel del restaurante y convertir visitas en reservas.
+      </p>
+
+      <div class="offer-core">
+        <span class="offer-core__label">Núcleo del proyecto</span>
+        <h3>Sitio Premium · Jerusalema Restaurante</h3>
+        <ul>
+          <li><strong>Diseño Premium Exclusivo</strong> — visual cinematográfico, paleta caribeña-pacífica, tipografía editorial</li>
+          <li><strong>Menú Digital Interactivo</strong> — fotos de los platos con descripciones, organizado por categorías</li>
+          <li><strong>Historia y Misión</strong> — el alma de Jerusalema (sabor, cultura y fe) traducida en página</li>
+          <li><strong>SEO Local Optimizado</strong> — para aparecer en Google cuando buscan "restaurante gourmet Barranquilla"</li>
+          <li><strong>Botón de Reservas WhatsApp</strong> — con mensaje pre-llenado, cliente llega listo</li>
+          <li><strong>Galería de Ambiente</strong> — para que el cliente vea el lugar antes de venir</li>
+          <li><strong>Integración Instagram</strong> — feed actual conectado al sitio</li>
+          <li><strong>Mobile Impecable</strong> — el 80%+ de las búsquedas son por celular</li>
+          <li><strong>Performance & Velocidad</strong> — carga en menos de 2 segundos (Google ama eso)</li>
+          <li><strong>Dominio Propio + Hospedaje</strong> — todo configurado, listo para funcionar</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- BÓNUSES -->
+    <section class="section">
+      <p class="section__kicker">Bonos exclusivos · Inclusos sin costo extra</p>
+      <h2>3 regalos extras <em>para entregar todo en sus manos.</em></h2>
+
+      <p>
+        El sitio solo no resuelve todo. Por eso agregué <strong>tres bonos pensados específicamente para el contexto de Jerusalema</strong> — para que ustedes salgan de este proyecto con un kit completo, no solo con una página.
+      </p>
+
+      <div class="bonuses">
+        <div class="bonus">
+          <span class="bonus__num">B1</span>
+          <div>
+            <h4>Auditoría Estratégica del Instagram</h4>
+            <p>Análisis completo del perfil <strong>@jerusalema_baq</strong>: bio, destacados, feed, frecuencia de publicación, engagement. Entrego un PDF con <strong>5 a 7 sugerencias concretas de mejora</strong> — qué cambiar, qué mantener, qué empezar a hacer. Aplicable de inmediato, incluso si fuera independiente del sitio.</p>
+          </div>
+          <span class="bonus__value">Valor: <s>€150</s></span>
+        </div>
+
+        <div class="bonus">
+          <span class="bonus__num">B2</span>
+          <div>
+            <h4>6 Diseños de Posts Listos para Instagram</h4>
+            <p>Diseños personalizados para Jerusalema, en formatos variados: <em>carrusel del menú, story de plato del día, cita cristiana inspiracional, ambiente del restaurante, equipo, oferta especial</em>. Editables en Canva (les paso el template) — solo cambian fotos y textos cuando quieran usar de nuevo.</p>
+          </div>
+          <span class="bonus__value">Valor: <s>€180</s></span>
+        </div>
+
+        <div class="bonus">
+          <span class="bonus__num">B3</span>
+          <div>
+            <h4>Carta Digital Premium en PDF</h4>
+            <p>Versión profesional del menú en PDF — para enviar por WhatsApp a clientes que preguntan, para mostrar en evento, o para anexar en mensajes de reserva. <strong>Alta utilidad práctica</strong> para el día a día. Diseño armonizado con la identidad del sitio.</p>
+          </div>
+          <span class="bonus__value">Valor: <s>€120</s></span>
+        </div>
+      </div>
+
+      <div class="stack-summary">
+        <p class="stack-summary__total">Valor total entregado: <s>€749</s></p>
+        <p class="stack-summary__price">Ustedes pagan solo €299</p>
+      </div>
+    </section>
+
+    <!-- GARANTÍA -->
+    <section class="section">
+      <p class="section__kicker">Garantía total · Riesgo cero</p>
+      <h2>El riesgo es <em>todo mío.</em></h2>
+
+      <div class="guarantee">
+        <div class="guarantee__seal">✓</div>
+        <h3>Garantía de Orgullo · 14 días</h3>
+        <p>
+          Hasta <strong>14 días después del lanzamiento</strong>, si Nieves no siente orgullo de enviar el link
+          a un amigo, a un cliente premium, a un periodista — <strong>yo lo rehago hasta que sienta.</strong>
+        </p>
+        <p>
+          Sin coste extra. Sin tiempo extra. Sin discusión. La promesa es simple:
+          <em>solo entrego cuando ustedes están orgullosos. Y si no llegamos ahí, sigo trabajando hasta llegar.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- LÍNEA DE TIEMPO -->
+    <section class="section">
+      <p class="section__kicker">El proceso · Paso a paso</p>
+      <h2>De la firma <em>al lanzamiento en 10–15 días.</em></h2>
+
+      <ul class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-item__day">Día 1</span>
+          <div>
+            <p class="timeline-item__title">Firma + reunión de briefing (90 min)</p>
+            <p class="timeline-item__desc">Conversamos sobre marca, cliente ideal, platos clave. Recibo fotos en alta resolución y los nombres de los platos.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item__day">Día 2–3</span>
+          <div>
+            <p class="timeline-item__title">Dirección visual</p>
+            <p class="timeline-item__desc">Defino paleta, tipografía y mood-board. Ustedes aprueban la dirección antes de cualquier código.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item__day">Día 4–10</span>
+          <div>
+            <p class="timeline-item__title">Construcción del sitio</p>
+            <p class="timeline-item__desc">Desarrollo completo: diseño, copy, integraciones, mobile, SEO, performance.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item__day">Día 11–13</span>
+          <div>
+            <p class="timeline-item__title">Revisión + ajustes</p>
+            <p class="timeline-item__desc">Ustedes prueban todo y solicitan ajustes. Yo aplico hasta que estén orgullosos.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-item__day">Día 14–15</span>
+          <div>
+            <p class="timeline-item__title">Lanzamiento + entrega de bonos</p>
+            <p class="timeline-item__desc">Sitio en el aire con dominio. Entrego auditoría del Instagram + 6 diseños + carta PDF. Comienza la garantía de 14 días.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- INVERSIÓN -->
+    <section class="investment">
+      <p class="investment__kicker">La inversión</p>
+      <h2>Un activo que paga <em>la primera reserva premium.</em></h2>
+      <p style="color: #f3e8d2; max-width: 52ch; margin: 0 auto;">
+        Una mesa de cuatro personas en un restaurante gourmet en Barranquilla supera fácilmente los 800.000 COP.
+        El sitio se paga solo con una reserva nueva por mes.
+      </p>
+      <p class="investment__price">€299</p>
+      <div class="investment__terms">
+        <div class="investment__term">
+          <span class="label">Señal · 50%</span>
+          <span class="value">€149,50<br />al cerrar</span>
+        </div>
+        <div class="investment__term">
+          <span class="label">Saldo · 50%</span>
+          <span class="value">€149,50<br />al lanzamiento</span>
+        </div>
+      </div>
+      <p style="color: #b09a85; font-size: 0.85rem; margin-top: 1.5rem;">
+        Pago en EUR por transferencia bancaria internacional. Te envío los datos bancarios al confirmar el cierre.
+      </p>
+    </section>
+
+    <!-- POR QUÉ AHORA -->
+    <section class="section">
+      <p class="section__kicker">Por qué hacer esto ahora</p>
+      <h2>Cada semana sin sitio <em>son mesas perdidas.</em></h2>
+
+      <p>
+        Nieves, no quiero hacer presión innecesaria. Pero hay tres motivos prácticos para no postergar:
+      </p>
+
+      <p>
+        <strong>1. Visibilidad en Google lleva tiempo.</strong> SEO empieza a funcionar 3–6 semanas después del lanzamiento.
+        Lanzar hoy significa estar visible en julio. Esperar 3 meses significa septiembre.
+      </p>
+
+      <p>
+        <strong>2. Mi calendario tiene un cupo limitado.</strong> Trabajo con dos a tres restaurantes por mes — para garantizar atención total.
+        Cuanto antes cerremos, antes empiezo.
+      </p>
+
+      <p>
+        <strong>3. La temporada alta de Barranquilla se acerca.</strong> Diciembre, fiestas de fin de año, eventos corporativos.
+        Es el momento donde un restaurante con presencia digital fuerte se convierte en parada obligatoria.
+      </p>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>El próximo paso es <em>simple.</em></h2>
+      <p>
+        Si la propuesta tiene sentido, respóndeme con un <strong>"Sí, vamos"</strong> en este mismo chat.
+        Te paso los datos de pago y agendamos la reunión de briefing para la próxima semana.
+      </p>
+      <p>
+        Si tienes alguna duda, también puedes responderme aquí — quiero que estés 100% segura antes de cerrar.
+      </p>
+      <a href="https://wa.me/2389554721?text=Sí%2C%20vamos%20con%20la%20propuesta%20de%20Jerusalema" class="cta__btn">
+        Sí, vamos con Jerusalema →
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Fabrício Tanaia · Sitios como activos de autoridad · Cabo Verde</p>
+      <p class="footer__signature">Que esta propuesta sea bendecida — y que Jerusalema crezca como merece.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
